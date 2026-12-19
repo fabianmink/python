@@ -34,7 +34,10 @@ myDim = {'x_cm_min' : 1.375,
          'x_scale': 0.1,
          'y_scale': 0.25,
          'x_cm' : 16,
-         'y_cm' : 11,
+         'y_cm' : 11.5,
+         'x_cm_tick' : 1,
+         'y_cm_tick' : 2,
+         'y_noticklabel' : True,
          'x_label' : r'$t/\mathrm{s}$',
          'y_label' : r'$u_\mathrm{x}/\mathrm{V}$'
 }
@@ -50,6 +53,9 @@ fig = plt.gcf()
 dp.drawPaper(fig, **myDim);
 plt.savefig("test_sin.png", dpi=300)
 
+
+plt.figure()
+
 # Arrow test example
 myDim = {'x_cm_zero' : 5, 
          'y_cm_zero': 5,
@@ -57,6 +63,8 @@ myDim = {'x_cm_zero' : 5,
          'y_scale': 1,
          'x_cm_tick' : 0,  #no ticks / tick labels
          'y_cm_tick' : 0,
+         #'x_cm_tick' : 1,  
+         #'x_noticklabel' : True,
          'x_cm' : 16,
          'y_cm' : 11,
          'x_label' : 'Re',
@@ -64,9 +72,7 @@ myDim = {'x_cm_zero' : 5,
 }
 
 
-plt.clf()
-
-handdrawn = True
+handdrawn = False
 if(handdrawn):
     with plt.xkcd():
         plt.arrow(0,0,1,1,width=0.01,head_width=0.15,head_length=0.2,length_includes_head=True,ec='red',fc='red')
@@ -78,7 +84,8 @@ else:
     plt.arrow(1,1,4,2,width=0.01,head_width=0.15,head_length=0.2,length_includes_head=True,ec='blue',fc='blue')
     plt.arrow(5,3,-2,-2.5,width=0.01,head_width=0.15,head_length=0.2,length_includes_head=True,ec='green',fc='green')
 
-    
+
+fig = plt.gcf()    
 dp.drawPaper(fig, **myDim);
 plt.savefig("test_arrow.png", dpi=300)
 

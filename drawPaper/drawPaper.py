@@ -81,6 +81,9 @@ def drawPaper(fh="none", **kwargs):
     x_cm_tick = kwargs.get('x_cm_tick', 1)
     y_cm_tick = kwargs.get('y_cm_tick', 1)
     
+    x_noticklabel = kwargs.get('x_noticklabel', False)
+    y_noticklabel = kwargs.get('y_noticklabel', False)
+    
     x_label = kwargs.get('x_label', '$x$')
     y_label = kwargs.get('y_label', '$y$')
     
@@ -152,14 +155,15 @@ def drawPaper(fh="none", **kwargs):
     
     axTicksx.yaxis.set_ticks(np.array([]))
     
-    axTicksy.xaxis.set_ticks(np.array([]))
+
     if y_cm_tick > 0:
-        y_tick_range = (math.floor( (y_cm_min-y_cm_zero)/y_cm_tick )*y_cm_tick*y_scale, (math.ceil( (y_cm_max-y_cm_zero)/y_cm_tick )+0.1)*1*y_scale)
+        y_tick_range = (math.floor( (y_cm_min-y_cm_zero)/y_cm_tick )*y_cm_tick*y_scale, (math.ceil( (y_cm_max-y_cm_zero)/y_cm_tick )+0.1)*y_cm_tick*y_scale)
         axTicksy.yaxis.set_ticks(np.arange(y_tick_range[0], y_tick_range[1], y_cm_tick*y_scale))
+        #print(y_tick_range)
     else:
         axTicksy.yaxis.set_ticks(np.array([]))
     
-    
+    axTicksy.xaxis.set_ticks(np.array([]))
     
     
     axTicksx.axes.set_xlim((-ticks_offs_x, ticks_width-ticks_offs_x)) 
@@ -169,8 +173,15 @@ def drawPaper(fh="none", **kwargs):
     axTicksx.set_frame_on(False)
     axTicksy.set_frame_on(False)
     
-    axTicksx.ticklabel_format(useOffset=False)
-    axTicksy.ticklabel_format(useOffset=False)
+    if(x_noticklabel):
+        axTicksx.set_xticklabels([''] * len(axTicksx.get_xticks()))
+    else:
+        axTicksx.ticklabel_format(useOffset=False)
+    
+    if(y_noticklabel):
+        axTicksy.set_yticklabels([''] * len(axTicksy.get_xticks()))
+    else:
+        axTicksy.ticklabel_format(useOffset=False)
     
     
     inch_per_cm = 1/2.54
